@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Maaf Ya Sayang ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative; /* penting */
+        }
+
+        h1 {
+            color: #ff4d6d;
+        }
+
+        p {
+            color: #444;
+            font-size: 16px;
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .no {
+            background-color: #ddd;
+            position: absolute; /* bikin bisa pindah */
+        }
+
+        .heart {
+            font-size: 40px;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <div class="heart">❤️</div>
+    <h1>Maaf Ya Sayang</h1>
+    <p>
+        Aku sadar aku salah.  
+        Aku janji gada buat kamu marah lagi.  
+        Tolong maafin aku ya 🥺
+    </p>
+
+    <button class="yes" onclick="maafin()">Maafin ❤️</button>
+    <button class="no" id="btnBelum">Belum 😢</button>
+
+    <p id="response"></p>
+</div>
+
+<script>
+const btnBelum = document.getElementById("btnBelum");
+const card = document.getElementById("card");
+
+const BOT_TOKEN = "8232069540:AAHFN6wL-pKNrIHwz0u7Ymobeqc3vLAxP74";
+const CHAT_ID = "5257051030";
+
+// tombol "Belum" kabur
+btnBelum.addEventListener("mouseover", () => {
+    const maxX = card.clientWidth - btnBelum.offsetWidth;
+    const maxY = card.clientHeight - btnBelum.offsetHeight;
+
+    btnBelum.style.left = Math.random() * maxX + "px";
+    btnBelum.style.top  = Math.random() * maxY + "px";
+});
+
+function kirimNotif(pesan) {
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: pesan
+        })
+    })
+    .then(res => res.json())
+    .then(data => console.log("Telegram:", data))
+    .catch(err => console.error("Error:", err));
+}
+
+function maafin() {
+    document.getElementById("response").innerHTML =
+        "Makasih ya sayang ❤️ Aku janji bakal lebih baik lagi 🥰";
+
+    btnBelum.style.display = "none";
+
+    kirimNotif("❤️ Pacar kamu sudah klik tombol MAAFIN");
+}
+</script>
+
+</body>
+</html>
